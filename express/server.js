@@ -48,6 +48,10 @@ app.delete("/products/:id", (req, res) => {
         });
     }
 });
-app.listen(5000, () => {
-    console.log("Server running at http://localhost:5000/");
+app.get("/", (req, res) => {
+    res.status(200).json({ message: "Express Products API is running" });
+});
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}/`);
 });

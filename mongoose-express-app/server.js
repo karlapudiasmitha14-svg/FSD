@@ -6,7 +6,7 @@ import dotenv from "dotenv";
  app.use(express.json());
  //db connection
  dotenv.config();
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 8000;
 const mongo_url = process.env.MONGO_URI;
 const DB_NAME = process.env.DB_NAME;
 

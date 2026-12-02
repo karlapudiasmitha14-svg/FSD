@@ -110,6 +110,10 @@ app.delete("/api/v1/patients/:id", (req, res) => {
   );
 });
 
+app.get("/", (req, res) => {
+  res.status(200).send("Middleware API is running");
+});
+
 // 404 middleware
 app.use((req, res) => {
   res.status(404).send("Resource not found");
@@ -124,7 +128,7 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
-const PORT = 6500;
+const PORT = process.env.PORT || 6500;
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
